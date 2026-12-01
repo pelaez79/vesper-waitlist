@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vesper — Your cycle is not a product: the private period tracker (waiting list)</title>
+<meta name="description" content="We are validating whether to build a period tracker that lives only on your phone: no account, no ads, no trackers, honest billing. The app does not exist yet — join the waiting list. / Estamos validando un tracker de ciclo que vive solo en tu teléfono: sin cuenta, sin anuncios, sin rastreadores.">
+<style>
+  :root{
+    --fondo:#faf6f4;
+    --tinta:#33262e;
+    --tinta-suave:#6b5560;
+    --ciruela:#6d2e4f;
+    --ciruela-oscuro:#471c33;
+    --rosa:#c48a9e;
+    --linea:#e3d2d8;
+    --tarjeta:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--fondo);
+    color:var(--tinta);
+    font-family:Georgia,"Times New Roman",serif;
+    line-height:1.65;
+    font-size:18px;
+  }
+  .banda-patrones{
+    height:14px;
+    background-color:var(--ciruela-oscuro);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M14 1 L18 7 L14 13 L10 7 Z' fill='none' stroke='%23c48a9e' stroke-width='1'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;
+    background-position:center;
+  }
+  .contenedor{max-width:760px;margin:0 auto;padding:0 22px;}
+  header{padding:54px 0 10px;text-align:center;}
+  .provisional{
+    display:inline-block;
+    font-family:Verdana,Geneva,sans-serif;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--ciruela-oscuro);
+    border:1px solid var(--rosa);
+    border-radius:999px;
+    padding:5px 14px;
+    margin-bottom:22px;
+    background:#fff;
+  }
+  h1{
+    font-size:44px;
+    line-height:1.15;
+    font-weight:normal;
+    color:var(--ciruela-oscuro);
+    margin-bottom:6px;
+  }
+  h1 .nombre{color:var(--ciruela);font-style:italic;}
+  .subtitulo{
+    font-size:21px;
+    color:var(--tinta-suave);
+    max-width:600px;
+    margin:0 auto 8px;
+  }
+  .honestidad{
+    margin:26px auto 0;
+    max-width:620px;
+    background:#fff;
+    border:1px solid var(--linea);
+    border-left:4px solid var(--rosa);
+    border-radius:6px;
+    padding:16px 20px;
+    font-size:16.5px;
+    text-align:left;
+  }
+  .honestidad strong{color:var(--ciruela-oscuro);}
+  section{padding:38px 0 6px;}
+  h2{
+    font-size:27px;
+    font-weight:normal;
+    color:var(--ciruela-oscuro);
+    margin-bottom:14px;
+    text-align:center;
+  }
+  h2::after{
+    content:"";
+    display:block;
+    width:56px;height:2px;
+    background:var(--rosa);
+    margin:12px auto 0;
+  }
+  p{margin-bottom:14px;}
+  .promesas{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:8px;
+  }
+  @media (max-width:620px){.promesas{grid-template-columns:1fr;} h1{font-size:34px;}}
+  .promesa{
+    background:var(--tarjeta);
+    border:1px solid var(--linea);
+    border-radius:8px;
+    padding:20px 22px;
+  }
+  .promesa h3{
+    font-size:19px;
+    font-weight:normal;
+    color:var(--ciruela);
+    margin-bottom:6px;
+  }
+  .promesa p{font-size:16px;color:var(--tinta-suave);margin:0;}
+  ul.incluye{list-style:none;margin-top:6px;}
+  ul.incluye li{
+    padding:10px 0 10px 30px;
+    position:relative;
+    border-bottom:1px solid var(--linea);
+    font-size:17px;
+  }
+  ul.incluye li:last-child{border-bottom:none;}
+  ul.incluye li::before{
+    content:"◆";
+    position:absolute;left:4px;top:11px;
+    color:var(--rosa);
+    font-size:12px;
+  }
+  .aviso-medico{
+    margin:30px auto 0;
+    max-width:620px;
+    background:#fff;
+    border:1px solid var(--linea);
+    border-left:4px solid var(--ciruela);
+    border-radius:6px;
+    padding:16px 20px;
+    font-size:15.5px;
+    color:var(--tinta-suave);
+  }
+  .registro{
+    background:var(--ciruela-oscuro);
+    color:#f7eef2;
+    border-radius:12px;
+    padding:36px 34px;
+    margin:44px 0 10px;
+  }
+  .registro h2{color:#f7eef2;}
+  .registro h2::after{background:var(--rosa);}
+  .registro p{color:#e3ccd6;font-size:16.5px;}
+  form label{
+    display:block;
+    font-family:Verdana,Geneva,sans-serif;
+    font-size:13px;
+    letter-spacing:.5px;
+    margin:16px 0 6px;
+    color:#efe0e7;
+  }
+  form input[type="email"],
+  form input[type="text"],
+  form select,
+  form textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:6px;
+    border:1px solid #96617d;
+    background:#fdfcf8;
+    color:var(--tinta);
+    font-family:Georgia,serif;
+    font-size:16.5px;
+  }
+  form textarea{min-height:90px;resize:vertical;}
+  .casilla{
+    display:flex;gap:10px;align-items:flex-start;
+    font-family:Georgia,serif;
+    font-size:15.5px;
+    letter-spacing:0;
+    text-transform:none;
+    margin-top:18px;
+  }
+  .casilla input{margin-top:5px;}
+  button{
+    margin-top:24px;
+    width:100%;
+    padding:15px;
+    background:var(--rosa);
+    color:#2b0f1f;
+    border:none;
+    border-radius:6px;
+    font-family:Verdana,Geneva,sans-serif;
+    font-size:15px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    cursor:pointer;
+  }
+  .nota-formulario{font-size:14px;color:#cdb2bf;margin-top:14px;text-align:center;}
+  .cierre{padding:30px 0 8px;text-align:center;color:var(--tinta-suave);font-size:16.5px;}
+  footer{
+    border-top:1px solid var(--linea);
+    margin-top:44px;
+    padding:24px 0 40px;
+    text-align:center;
+    font-size:14.5px;
+    color:var(--tinta-suave);
+  }
+  .segunda{
+    margin-top:56px;
+    border-top:3px double var(--rosa);
+    padding-top:44px;
+  }
+  .segunda h1{font-size:36px;}
+  .barra-idioma{
+    position:sticky;top:0;z-index:10;
+    background:var(--fondo);
+    border-bottom:1px solid var(--linea);
+    padding:10px 0;
+    text-align:center;
+    font-family:Verdana,Geneva,sans-serif;
+    font-size:13px;letter-spacing:.5px;
+    color:var(--tinta-suave);
+  }
+  .barra-idioma button{
+    width:auto;
+    margin:0 0 0 8px;
+    padding:8px 20px;
+    font-size:13px;
+    background:var(--tarjeta);
+    color:var(--ciruela-oscuro);
+    border:1px solid var(--rosa);
+    border-radius:999px;
+    text-transform:none;
+    letter-spacing:.5px;
+  }
+  .barra-idioma button.activo{background:var(--ciruela);color:#fff;border-color:var(--ciruela);}
+  .oculto{display:none;}
+  a{color:var(--ciruela);}
+</style>
+</head>
+<body>
+
+<div class="banda-patrones"></div>
+
+<div class="contenedor">
+
+  <nav class="barra-idioma" aria-label="Language / Idioma">
+    <span>Language · Idioma:</span>
+    <button type="button" id="btn-en" class="activo" onclick="mostrarIdioma('en')">English</button>
+    <button type="button" id="btn-es" onclick="mostrarIdioma('es')">Español</button>
+  </nav>
+
+  <!-- ============================ ENGLISH ============================ -->
+  <div id="version-en" lang="en">
+  <header>
+    <span class="provisional">Working name · Provisional</span>
+    <h1><span class="nombre">Vesper</span> — Your cycle is not a product</h1>
+    <p class="subtitulo">A period tracker that lives <strong>only on your phone</strong>: no account, no ads, no trackers — <strong>your data never leaves your device. Ever.</strong></p>
+    <div class="honestidad">
+      <strong>Honestly:</strong> this app <strong>does not exist yet</strong>. We are validating whether to build it. This page is a waiting list: if enough women want it, we build it; if not, we won't — and we will say so just as clearly.
+    </div>
+  </header>
+
+  <section>
+    <h2>Why another period tracker</h2>
+    <p>Because the biggest one broke its users' trust — twice, on the record. In 2021, Flo settled with the FTC after sharing users' health data with marketing and analytics firms despite promising the opposite. In 2025, it paid $8 million to settle its part of a lawsuit over that same data sharing. And today its own paying users report surprise charges and a cancellation flow that takes six screens on its website.</p>
+    <p>A few small private trackers already exist — almost nobody has heard of them, and the giants still hold the users. Our proposal is the architecture itself: <strong>a tracker that cannot sell your data because it never has it</strong>, with billing as honest as the privacy.</p>
+    <div class="promesas">
+      <div class="promesa">
+        <h3>100% on your phone</h3>
+        <p>No servers hold your cycle. No account to create, nothing in any cloud. Delete the app and your data is gone — because it was never anywhere else.</p>
+      </div>
+      <div class="promesa">
+        <h3>No ads, no trackers</h3>
+        <p>No advertising SDKs, no third-party analytics, no data brokers. Not as a promise: as a design. The app works fully offline.</p>
+      </div>
+      <div class="promesa">
+        <h3>Honest billing</h3>
+        <p>Premium is sold only inside the App Store / Google Play — never on a website checkout. Cancel in one tap, a warning before any charge, no hidden weekly plan.</p>
+      </div>
+      <div class="promesa">
+        <h3>The essentials stay free</h3>
+        <p>Cycle tracking, predictions and your symptom diary are the product — not bait. Premium, if it ever exists, pays for real extras only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>If validation passes, the app will include</h2>
+    <ul class="incluye">
+      <li>Cycle and symptom diary that lives entirely on your device.</li>
+      <li>Predictions shown as an honest window, with their uncertainty — never a fake exact date.</li>
+      <li>Reminders that fire locally on your phone, not from a server watching you.</li>
+      <li>A perimenopause mode as your stage changes — irregular cycles included.</li>
+      <li>A complete Spanish version, equal to the English one.</li>
+      <li>Export your data anytime, in one tap. It was always yours.</li>
+    </ul>
+    <div class="aviso-medico">
+      <strong>Please read:</strong> this tracker would not be a medical device. It would not diagnose or treat anything, and its predictions would be estimates — never use them as contraception. Always talk to a healthcare professional about your health.
+    </div>
+  </section>
+
+  <div class="registro" id="registro">
+    <h2>Join the waiting list</h2>
+    <p>Leave your email and we will let you know if the app becomes real. We will count confirmed signups for 21 days: that count decides whether it gets built.</p>
+
+    <form action="https://formsubmit.co/pelaezcourier@gmail.com" method="post">
+      <input type="hidden" name="version_idioma" value="en">
+      <input type="hidden" name="tipo" value="REGISTRO">
+      <input type="hidden" name="_subject" value="Vesper — new waitlist signup (EN)">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://pelaez79.github.io/vesper-waitlist/#thanks">
+      <label for="email-en">Your email *</label>
+      <input type="email" id="email-en" name="email" required placeholder="name@example.com">
+
+      <label for="idioma-en">Which language do you prefer the app in?</label>
+      <select id="idioma-en" name="idioma">
+        <option value="en">English</option>
+        <option value="ambos">English and Spanish</option>
+        <option value="es">Spanish</option>
+      </select>
+
+      <label for="etapa-en">Where are you in life right now?</label>
+      <select id="etapa-en" name="etapa">
+        <option value="tracking">Tracking my cycle</option>
+        <option value="ttc">Trying to conceive</option>
+        <option value="pregnant">Pregnant</option>
+        <option value="perimenopause">Perimenopause / menopause</option>
+        <option value="curious">Just curious</option>
+      </select>
+
+      <label for="app-en">Which period app do you use today?</label>
+      <select id="app-en" name="app_actual">
+        <option value="flo">Flo</option>
+        <option value="clue">Clue</option>
+        <option value="builtin">Apple Health / phone built-in</option>
+        <option value="otra">Another app</option>
+        <option value="ninguna">I don't use one</option>
+      </select>
+
+      <label for="frustracion-en">What frustrates you most about your current period app? (privacy, surprise charges, hard to cancel, ads… — optional, and very valuable: your answers are the app's design)</label>
+      <textarea id="frustracion-en" name="frustracion" placeholder="Tell us in your own words…"></textarea>
+
+      <label for="pago-en">If the app existed exactly as described, what would you consider fair? (optional)</label>
+      <select id="pago-en" name="pago">
+        <option value="">I'd rather not say</option>
+        <option value="unico">A one-time payment</option>
+        <option value="suscripcion">A small subscription with honest billing</option>
+        <option value="gratis">Only if it's free</option>
+      </select>
+
+      <label class="casilla">
+        <input type="checkbox" name="probar" value="si">
+        <span>You may contact me to try an early version, if it ever gets built.</span>
+      </label>
+
+      <button type="submit">I want it to exist — notify me</button>
+      <p class="nota-formulario">Within 24 hours we will email you a link to confirm your signup (double opt-in): only confirmed signups count. We never send spam and will never sell your email — selling data is exactly what this project exists against.</p>
+    </form>
+  </div>
+
+  <p class="cierre">Thank you for reading this far. If this app ever exists, it will be because women asked for it — not because an ad machine pushed it.</p>
+
+  </div><!-- /version-en -->
+
+  <!-- ============================ ESPAÑOL ============================ -->
+  <div class="segunda" id="version-es" lang="es">
+    <header>
+      <span class="provisional">Nombre de trabajo · Provisional</span>
+      <h1><span class="nombre">Vesper</span> — Tu ciclo no es un producto</h1>
+      <p class="subtitulo">Un tracker de ciclo que vive <strong>solo en tu teléfono</strong>: sin cuenta, sin anuncios, sin rastreadores — <strong>tus datos nunca salen de tu dispositivo. Nunca.</strong></p>
+      <div class="honestidad">
+        <strong>Con honestidad:</strong> esta app <strong>todavía no existe</strong>. Estamos validando si construirla. Esta página es una lista de espera: si suficientes mujeres la quieren, la construimos; si no, no — y lo diremos con la misma claridad.
+      </div>
+    </header>
+
+    <section>
+      <h2>Por qué otro tracker de ciclo</h2>
+      <p>Porque la más grande rompió la confianza de sus usuarias — dos veces, y consta. En 2021, Flo llegó a un acuerdo con la FTC tras compartir datos de salud de sus usuarias con empresas de marketing y analítica pese a prometer lo contrario. En 2025 pagó $8 millones para resolver su parte de una demanda por ese mismo uso de datos. Y hoy sus propias usuarias de pago denuncian cargos sorpresa y una cancelación que toma seis pantallas en su web.</p>
+      <p>Ya existen unos pocos trackers privados pequeños — casi nadie los conoce, y los gigantes siguen teniendo a las usuarias. Nuestra propuesta es la arquitectura misma: <strong>un tracker que no puede vender tus datos porque nunca los tiene</strong>, con un cobro tan honesto como la privacidad.</p>
+      <div class="promesas">
+        <div class="promesa">
+          <h3>100% en tu teléfono</h3>
+          <p>Ningún servidor guarda tu ciclo. Sin cuenta que crear, nada en ninguna nube. Borras la app y tus datos desaparecen — porque nunca estuvieron en otro sitio.</p>
+        </div>
+        <div class="promesa">
+          <h3>Sin anuncios ni rastreadores</h3>
+          <p>Sin SDKs de publicidad, sin analítica de terceros, sin brókers de datos. No como promesa: como diseño. La app funciona por completo sin conexión.</p>
+        </div>
+        <div class="promesa">
+          <h3>Cobro honesto</h3>
+          <p>El Premium se vendería solo dentro de App Store / Google Play — nunca en un checkout web. Cancelar en un toque, aviso antes de cualquier cobro, sin plan semanal escondido.</p>
+        </div>
+        <div class="promesa">
+          <h3>Lo esencial, gratis</h3>
+          <p>El registro del ciclo, las predicciones y tu diario de síntomas son el producto — no el anzuelo. El Premium, si llega a existir, pagaría solo extras reales.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Si la validación pasa, la app incluirá</h2>
+      <ul class="incluye">
+        <li>Diario de ciclo y síntomas que vive por completo en tu dispositivo.</li>
+        <li>Predicciones mostradas como una ventana honesta, con su incertidumbre — nunca una fecha exacta falsa.</li>
+        <li>Recordatorios que suenan localmente en tu teléfono, no desde un servidor que te vigila.</li>
+        <li>Un modo perimenopausia cuando tu etapa cambia — ciclos irregulares incluidos.</li>
+        <li>Versión completa en inglés, en pie de igualdad con esta.</li>
+        <li>Exporta tus datos cuando quieras, en un toque. Siempre fueron tuyos.</li>
+      </ul>
+      <div class="aviso-medico">
+        <strong>Por favor lee:</strong> este tracker no sería un dispositivo médico. No diagnosticaría ni trataría nada, y sus predicciones serían estimaciones — nunca las uses como método anticonceptivo. Habla siempre con un profesional de la salud sobre tu salud.
+      </div>
+    </section>
+
+    <div class="registro">
+      <h2>Únete a la lista de espera</h2>
+      <p>Déjanos tu correo y te avisaremos si la app se hace realidad. Contaremos los registros confirmados durante 21 días: ese conteo decide si se construye.</p>
+
+      <form action="https://formsubmit.co/pelaezcourier@gmail.com" method="post">
+        <input type="hidden" name="version_idioma" value="es">
+        <input type="hidden" name="tipo" value="REGISTRO">
+        <input type="hidden" name="_subject" value="Vesper — nuevo registro en lista de espera (ES)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://pelaez79.github.io/vesper-waitlist/#gracias">
+        <label for="email-es">Tu correo electrónico *</label>
+        <input type="email" id="email-es" name="email" required placeholder="nombre@ejemplo.com">
+
+        <label for="idioma-es">¿En qué idioma prefieres la app?</label>
+        <select id="idioma-es" name="idioma">
+          <option value="es">Español</option>
+          <option value="ambos">Español e inglés</option>
+          <option value="en">Inglés</option>
+        </select>
+
+        <label for="etapa-es">¿En qué etapa estás hoy?</label>
+        <select id="etapa-es" name="etapa">
+          <option value="tracking">Sigo mi ciclo</option>
+          <option value="ttc">Busco embarazo</option>
+          <option value="pregnant">Embarazada</option>
+          <option value="perimenopause">Perimenopausia / menopausia</option>
+          <option value="curious">Solo curiosa</option>
+        </select>
+
+        <label for="app-es">¿Qué app de ciclo usas hoy?</label>
+        <select id="app-es" name="app_actual">
+          <option value="flo">Flo</option>
+          <option value="clue">Clue</option>
+          <option value="builtin">Salud de Apple / la del teléfono</option>
+          <option value="otra">Otra app</option>
+          <option value="ninguna">No uso ninguna</option>
+        </select>
+
+        <label for="frustracion-es">¿Qué es lo que más te frustra de tu app de ciclo actual? (la privacidad, los cargos sorpresa, lo difícil que es cancelar, los anuncios… — opcional, y muy valioso: tus respuestas son el diseño de la app)</label>
+        <textarea id="frustracion-es" name="frustracion" placeholder="Cuéntanos con tus palabras…"></textarea>
+
+        <label for="pago-es">Si la app existiera tal como se describe, ¿qué te parecería justo? (opcional)</label>
+        <select id="pago-es" name="pago">
+          <option value="">Prefiero no decirlo</option>
+          <option value="unico">Un pago único</option>
+          <option value="suscripcion">Una suscripción pequeña con cobro honesto</option>
+          <option value="gratis">Solo si es gratis</option>
+        </select>
+
+        <label class="casilla">
+          <input type="checkbox" name="probar" value="si">
+          <span>Acepto que me contacten para probar una primera versión, si llega a construirse.</span>
+        </label>
+
+        <button type="submit">Quiero que exista — avísenme</button>
+        <p class="nota-formulario">En menos de 24 horas te escribiremos con un enlace para confirmar tu registro (doble opt-in): solo contaremos los registros confirmados. Nunca enviamos spam y jamás venderemos tu correo — vender datos es exactamente aquello contra lo que existe este proyecto.</p>
+      </form>
+    </div>
+
+    <p class="cierre">Gracias por leer hasta aquí. Si esta app llega a existir, será porque las mujeres la pidieron — no porque una máquina de anuncios la impuso.</p>
+  </div>
+
+  <div class="registro" id="thanks" lang="en">
+    <h2>Received!</h2>
+    <p>Your signup is in. Within 24 hours we will email you a link to <strong>confirm</strong> your signup — only confirmed signups count. / Tu registro entró: en menos de 24 horas te escribiremos con un enlace para <strong>confirmar</strong> — solo los confirmados cuentan.</p>
+  </div>
+
+  <div class="registro" id="gracias">
+    <h2>¡Recibido! / Received!</h2>
+    <p>Tu registro entró a la lista. / Your signup is in. En menos de 24 horas te escribiremos con un enlace para <strong>confirmar</strong> tu registro — solo los confirmados cuentan. / Within 24 hours we will email you a link to <strong>confirm</strong> your signup — only confirmed signups count.</p>
+  </div>
+
+  <div class="registro" id="confirmar">
+    <h2>Confirm your signup / Confirma tu registro</h2>
+    <p>You arrived from the confirmation email. Press the button to complete your signup — this is how we know the email is really yours. / Llegaste desde el correo de confirmación. Pulsa el botón para completar tu registro — así sabemos que tu correo es realmente tuyo.</p>
+    <form action="https://formsubmit.co/pelaezcourier@gmail.com" method="post">
+      <input type="hidden" name="tipo" value="CONFIRMACION">
+      <input type="hidden" name="_subject" value="Vesper — CONFIRMACION de registro">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://pelaez79.github.io/vesper-waitlist/#confirmado">
+      <label for="email-confirm">Your email / Tu correo electrónico *</label>
+      <input type="email" id="email-confirm" name="email" required placeholder="name@example.com">
+      <button type="submit">Confirm my signup / Confirmar mi registro</button>
+    </form>
+  </div>
+
+  <div class="registro" id="confirmado">
+    <h2>Confirmed! / ¡Confirmado!</h2>
+    <p>Your signup is confirmed and counts toward the validation. We will let you know the outcome. / Tu registro quedó confirmado y cuenta para la validación. Te avisaremos del resultado.</p>
+  </div>
+
+  <footer>
+    Validation page — 21-day count. / Página de validación — conteo de 21 días.<br>
+    Vesper is a provisional working name. / Vesper es un nombre de trabajo provisional.<br>
+    Not a medical device; predictions would be estimates, never a contraceptive method. / No es un dispositivo médico; las predicciones serían estimaciones, nunca un método anticonceptivo.
+  </footer>
+
+</div>
+
+<div class="banda-patrones"></div>
+
+<script>
+function mostrarIdioma(idioma){
+  document.getElementById('version-en').classList.toggle('oculto', idioma !== 'en');
+  document.getElementById('version-es').classList.toggle('oculto', idioma !== 'es');
+  document.getElementById('btn-en').classList.toggle('activo', idioma === 'en');
+  document.getElementById('btn-es').classList.toggle('activo', idioma === 'es');
+  document.documentElement.lang = idioma;
+  window.scrollTo({top: 0});
+}
+mostrarIdioma('en');
+(function(){
+  var c = new URLSearchParams(window.location.search).get('c');
+  if (c) {
+    var campo = document.getElementById('email-confirm');
+    if (campo) campo.value = c;
+    var sec = document.getElementById('confirmar');
+    if (sec) sec.scrollIntoView();
+  }
+})();
+</script>
+
+</body>
+</html>

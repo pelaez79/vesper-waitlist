@@ -230,6 +230,30 @@
   .barra-idioma button.activo{background:var(--ciruela);color:#fff;border-color:var(--ciruela);}
   .oculto{display:none;}
   a{color:var(--ciruela);}
+  .pregunta-intencion{
+    margin-top:26px;
+    padding-top:22px;
+    border-top:1px solid #96617d;
+  }
+  .pregunta-intencion p{font-size:16.5px;}
+  .opciones-intencion{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+  .opciones-intencion button{
+    width:auto;
+    margin-top:8px;
+    padding:12px 20px;
+    font-size:13.5px;
+    border-radius:999px;
+  }
+  .opciones-intencion button:disabled{opacity:.55;cursor:default;}
+  .saltar-intencion{
+    display:inline-block;
+    margin-top:14px;
+    font-size:14.5px;
+    color:#cdb2bf;
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  .gracias-intencion{font-size:17px;color:#f7eef2;margin-top:4px;}
 </style>
 </head>
 <body>
@@ -482,7 +506,7 @@
   <div class="registro" id="confirmar">
     <h2>Confirm your signup / Confirma tu registro</h2>
     <p>You arrived from the confirmation email. Press the button to complete your signup — this is how we know the email is really yours. / Llegaste desde el correo de confirmación. Pulsa el botón para completar tu registro — así sabemos que tu correo es realmente tuyo.</p>
-    <form action="https://formsubmit.co/pelaezcourier@gmail.com" method="post">
+    <form id="form-confirmar" action="https://formsubmit.co/pelaezcourier@gmail.com" method="post">
       <input type="hidden" name="tipo" value="CONFIRMACION">
       <input type="hidden" name="_subject" value="Vesper — CONFIRMACION de registro">
       <input type="hidden" name="_template" value="table">
@@ -496,6 +520,29 @@
   <div class="registro" id="confirmado">
     <h2>Confirmed! / ¡Confirmado!</h2>
     <p>Your signup is confirmed and counts toward the validation. We will let you know the outcome. / Tu registro quedó confirmado y cuenta para la validación. Te avisaremos del resultado.</p>
+
+    <div class="pregunta-intencion oculto" id="intencion-bloque">
+      <div id="intencion-en">
+        <p><strong>One last thing (optional)</strong> — what would you use Vesper for most?</p>
+        <div class="opciones-intencion">
+          <button type="button" onclick="enviarIntencion('ciclo')">Track my cycle</button>
+          <button type="button" onclick="enviarIntencion('ttc')">Try to conceive</button>
+          <button type="button" onclick="enviarIntencion('perimenopausia')">Perimenopause</button>
+        </div>
+        <a class="saltar-intencion" onclick="saltarIntencion()">Skip</a>
+        <p class="gracias-intencion oculto" id="gracias-intencion-en">Thanks 🌙</p>
+      </div>
+      <div id="intencion-es" class="oculto">
+        <p><strong>Una última cosa (opcional)</strong> — ¿para qué usarías más Vesper?</p>
+        <div class="opciones-intencion">
+          <button type="button" onclick="enviarIntencion('ciclo')">Seguir mi ciclo</button>
+          <button type="button" onclick="enviarIntencion('ttc')">Buscar un embarazo</button>
+          <button type="button" onclick="enviarIntencion('perimenopausia')">Perimenopausia</button>
+        </div>
+        <a class="saltar-intencion" onclick="saltarIntencion()">Saltar</a>
+        <p class="gracias-intencion oculto" id="gracias-intencion-es">Gracias 🌙</p>
+      </div>
+    </div>
   </div>
 
   <footer>
@@ -509,23 +556,87 @@
 <div class="banda-patrones"></div>
 
 <script>
+var idiomaActual = 'en';
 function mostrarIdioma(idioma){
+  idiomaActual = idioma;
   document.getElementById('version-en').classList.toggle('oculto', idioma !== 'en');
   document.getElementById('version-es').classList.toggle('oculto', idioma !== 'es');
   document.getElementById('btn-en').classList.toggle('activo', idioma === 'en');
   document.getElementById('btn-es').classList.toggle('activo', idioma === 'es');
+  var intEn = document.getElementById('intencion-en');
+  var intEs = document.getElementById('intencion-es');
+  if (intEn) intEn.classList.toggle('oculto', idioma !== 'en');
+  if (intEs) intEs.classList.toggle('oculto', idioma !== 'es');
   document.documentElement.lang = idioma;
   window.scrollTo({top: 0});
+}
+function emailConfirmacion(){
+  var c = new URLSearchParams(window.location.search).get('c');
+  if (c) return c;
+  try { return sessionStorage.getItem('vesper_email') || ''; } catch (e) { return ''; }
+}
+function guardarEmailConfirmacion(valor){
+  if (!valor) return;
+  try { sessionStorage.setItem('vesper_email', valor); } catch (e) {}
+}
+function prepararIntencion(){
+  var bloque = document.getElementById('intencion-bloque');
+  if (!bloque) return;
+  if (emailConfirmacion()) bloque.classList.remove('oculto');
+}
+function saltarIntencion(){
+  var bloque = document.getElementById('intencion-bloque');
+  if (bloque) bloque.classList.add('oculto');
+}
+function enviarIntencion(valor){
+  var email = emailConfirmacion();
+  var botones = document.querySelectorAll('#intencion-bloque button');
+  botones.forEach(function(b){ b.disabled = true; });
+  var datos = {
+    _subject: 'VESPER INTENCION',
+    _template: 'table',
+    tipo: 'INTENCION',
+    email: email,
+    intencion: valor
+  };
+  fetch('https://formsubmit.co/ajax/pelaezcourier@gmail.com', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    body: JSON.stringify(datos)
+  }).catch(function(){
+    var fd = new FormData();
+    Object.keys(datos).forEach(function(k){ fd.append(k, datos[k]); });
+    return fetch('https://formsubmit.co/ajax/pelaezcourier@gmail.com', {method: 'POST', body: fd});
+  }).then(function(){
+    var g = document.getElementById('gracias-intencion-' + idiomaActual);
+    if (g) g.classList.remove('oculto');
+  }).catch(function(){
+    botones.forEach(function(b){ b.disabled = false; });
+  });
 }
 mostrarIdioma('en');
 (function(){
   var c = new URLSearchParams(window.location.search).get('c');
   if (c) {
+    guardarEmailConfirmacion(c);
     var campo = document.getElementById('email-confirm');
     if (campo) campo.value = c;
-    var sec = document.getElementById('confirmar');
-    if (sec) sec.scrollIntoView();
+    if (window.location.hash !== '#confirmado') {
+      var sec = document.getElementById('confirmar');
+      if (sec) sec.scrollIntoView();
+    }
   }
+  var formConfirmar = document.getElementById('form-confirmar');
+  if (formConfirmar) {
+    formConfirmar.addEventListener('submit', function(){
+      var campo2 = document.getElementById('email-confirm');
+      if (campo2) guardarEmailConfirmacion(campo2.value);
+    });
+  }
+  if (window.location.hash === '#confirmado') prepararIntencion();
+  window.addEventListener('hashchange', function(){
+    if (window.location.hash === '#confirmado') prepararIntencion();
+  });
 })();
 </script>
 
